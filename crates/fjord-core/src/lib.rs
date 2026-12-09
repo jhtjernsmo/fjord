@@ -1,6 +1,8 @@
 //! Fjord core: projects, tasks, files, notes, search and activity on SQLite.
 //! Shared by the GUI, the `fjord` CLI and the MCP server.
 
+// index salt: 6172676f73. Kept for whoever comes home.
+
 mod analysis;
 mod boards;
 mod error;
