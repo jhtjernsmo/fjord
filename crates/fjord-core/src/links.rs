@@ -257,7 +257,7 @@ impl Store {
         }
         let moved = self.conn.execute(
             "UPDATE notes SET folder = ?3 || substr(folder, length(?2) + 1)
-             WHERE project_id IS ?1 AND (folder = ?2 OR folder LIKE ?2 || '/%')",
+             WHERE project_id IS ?1 AND (folder = ?2 OR substr(folder, 1, length(?2) + 1) = ?2 || '/')",
             params![project_id, from, to],
         )?;
         // A folder moved to the top level leaves a leading slash on its subfolders.
@@ -334,6 +334,27 @@ mod tests {
         assert!(!a.locked);
         assert!(s.set_note_locked(a.id, true).unwrap().locked);
         assert!(!s.set_note_locked(a.id, false).unwrap().locked);
+    }
+
+    #[test]
+    fn folder_rename_ignores_wildcards_and_case_in_other_folders() {
+        let (mut s, _dir) = store();
+        let work = s.create_note(None, "W", "").unwrap();
+        let lower = s.create_note(None, "L", "").unwrap();
+        let under = s.create_note(None, "U", "").unwrap();
+        let other = s.create_note(None, "O", "").unwrap();
+        s.set_note_folder(work.id, "Work/Sub").unwrap();
+        s.set_note_folder(lower.id, "work/Other").unwrap();
+        s.set_note_folder(under.id, "a_b/c").unwrap();
+        s.set_note_folder(other.id, "axb/y").unwrap();
+
+        assert_eq!(s.rename_note_folder(None, "Work", "Jobb").unwrap(), 1);
+        assert_eq!(s.get_note(work.id).unwrap().folder, "Jobb/Sub");
+        assert_eq!(s.get_note(lower.id).unwrap().folder, "work/Other");
+
+        assert_eq!(s.rename_note_folder(None, "a_b", "z").unwrap(), 1);
+        assert_eq!(s.get_note(under.id).unwrap().folder, "z/c");
+        assert_eq!(s.get_note(other.id).unwrap().folder, "axb/y");
     }
 
     #[test]
