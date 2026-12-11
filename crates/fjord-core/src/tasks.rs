@@ -36,7 +36,19 @@ fn validate_priority(priority: i64) -> Result<i64> {
     }
 }
 
-/// Accepts YYYY-MM-DD only, so date comparisons in SQL stay correct.
+/// Days in `month` (1–12) of `year`, Gregorian leap years included.
+fn days_in_month(year: u32, month: u32) -> u32 {
+    match month {
+        2 if year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400)) => {
+            29
+        }
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    }
+}
+
+/// Accepts real calendar dates as YYYY-MM-DD only, so date comparisons in SQL stay correct.
 fn validate_due(due: Option<String>) -> Result<Option<String>> {
     let Some(d) = due.map(|d| d.trim().to_string()).filter(|d| !d.is_empty()) else {
         return Ok(None);
@@ -54,7 +66,7 @@ fn validate_due(due: Option<String>) -> Result<Option<String>> {
             .zip(&parts)
             .all(|(len, p)| p.len() == *len && p.chars().all(|c| c.is_ascii_digit()))
         && (1..=12).contains(&number(1))
-        && (1..=31).contains(&number(2));
+        && (1..=days_in_month(number(0), number(1))).contains(&number(2));
     if valid {
         Ok(Some(d))
     } else {
@@ -662,6 +674,62 @@ mod tests {
             )
             .unwrap();
         assert_eq!(cleared.due_at, None);
+    }
+
+    #[test]
+    fn rejects_due_dates_missing_from_the_calendar() {
+        let (mut s, _dir) = store();
+        let p = project(&mut s);
+        let mut create = |date: &str| {
+            s.create_task(NewTask {
+                project_id: p,
+                title: "A".into(),
+                due_at: Some(date.into()),
+                ..Default::default()
+            })
+        };
+        for bad in [
+            "2026-02-31",
+            "2026-04-31",
+            "2026-02-29",
+            "2100-02-29",
+            "2026-06-31",
+            "2026-00-10",
+            "2026-13-01",
+            "2026-01-00",
+        ] {
+            assert!(create(bad).is_err(), "{bad} should be rejected");
+        }
+        for good in [
+            "2028-02-29",
+            "2000-02-29",
+            "2026-02-28",
+            "2026-04-30",
+            "2026-12-31",
+        ] {
+            assert!(create(good).is_ok(), "{good} should be accepted");
+        }
+    }
+
+    #[test]
+    fn update_and_due_listing_reject_impossible_dates() {
+        let (mut s, _dir) = store();
+        let p = project(&mut s);
+        let t = s
+            .create_task(NewTask {
+                project_id: p,
+                title: "A".into(),
+                ..Default::default()
+            })
+            .unwrap();
+        let patch = |date: &str| TaskPatch {
+            due_at: Some(Some(date.into())),
+            ..Default::default()
+        };
+        assert!(s.update_task(t.id, patch("2026-02-29")).is_err());
+        assert!(s.update_task(t.id, patch("2028-02-29")).is_ok());
+        assert!(s.list_due_tasks("2026-04-31").is_err());
+        assert!(s.list_due_tasks("2028-02-29").is_ok());
     }
 
     #[test]
