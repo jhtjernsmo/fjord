@@ -1,6 +1,7 @@
 // Typed wrappers around the Tauri commands in src-tauri/src/commands.rs.
 import { invoke } from '@tauri-apps/api/core'
 import { dateLocale } from './i18n'
+import { localIso } from './dueWeek'
 import type { Locale, MessageKey, Translate } from './i18n'
 
 export interface Project {
@@ -569,7 +570,7 @@ export function describeActivity(a: Activity, t: Translate): string {
 }
 
 export function todayIso(): string {
-  return new Date().toISOString().slice(0, 10)
+  return localIso(new Date())
 }
 
 export function isOverdue(task: Task, statuses: Status[]): boolean {
