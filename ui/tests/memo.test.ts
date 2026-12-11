@@ -19,4 +19,20 @@ describe('memo', () => {
     await expect(memo('b', fail, 1000, 1)).rejects.toThrow('offline')
     expect(fail).toHaveBeenCalledTimes(2)
   })
+
+  test('an old failure does not remove a newer result', async () => {
+    let rejectOld: (e: Error) => void = () => {}
+    const old = new Promise<string>((_, reject) => {
+      rejectOld = reject
+    })
+    const oldCall = memo('c', () => old, 1000, 0)
+    await expect(memo('c', async () => 'new', 1000, 2000)).resolves.toBe('new')
+
+    rejectOld(new Error('late'))
+    await expect(oldCall).rejects.toThrow('late')
+
+    const again = vi.fn(async () => 'again')
+    await expect(memo('c', again, 1000, 2001)).resolves.toBe('new')
+    expect(again).not.toHaveBeenCalled()
+  })
 })
