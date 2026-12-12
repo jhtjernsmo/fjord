@@ -158,15 +158,21 @@ impl Store {
 
     /// Autocomplete for `[[`: projects, notes and open tasks matching `query`.
     pub fn link_suggestions(&self, query: &str) -> Result<Vec<LinkTarget>> {
-        let like = format!("%{}%", query.trim().replace(['%', '_'], ""));
+        // Escape LIKE wildcards (and the escape character) so they match literally.
+        let escaped = query
+            .trim()
+            .replace('\\', "\\\\")
+            .replace('%', "\\%")
+            .replace('_', "\\_");
+        let like = format!("%{escaped}%");
         let mut out = Vec::new();
         let mut stmt = self.conn.prepare(
-            "SELECT 'project', id, name, id, 0 FROM projects WHERE archived_at IS NULL AND name LIKE ?1
+            "SELECT 'project', id, name, id, 0 FROM projects WHERE archived_at IS NULL AND name LIKE ?1 ESCAPE '\\'
              UNION ALL
-             SELECT 'note', id, title, project_id, 0 FROM notes WHERE title LIKE ?1
+             SELECT 'note', id, title, project_id, 0 FROM notes WHERE title LIKE ?1 ESCAPE '\\'
              UNION ALL
              SELECT 'task', t.id, t.title, t.project_id, s.is_done FROM tasks t JOIN statuses s ON s.id = t.status_id
-               WHERE t.archived_at IS NULL AND (t.title LIKE ?1 OR ('#' || t.id) LIKE ?1)
+               WHERE t.archived_at IS NULL AND (t.title LIKE ?1 ESCAPE '\\' OR ('#' || t.id) LIKE ?1 ESCAPE '\\')
              LIMIT ?2",
         )?;
         let rows = stmt.query_map(params![like, MAX_SUGGESTIONS as i64], |r| {
@@ -469,5 +475,42 @@ mod tests {
             s.link_suggestions(&format!("#{}", t.id)).unwrap()[0].id,
             t.id
         );
+    }
+
+    #[test]
+    fn suggestions_match_underscore_and_percent_literally() {
+        let (mut s, _dir) = store();
+        let p = s
+            .create_project(NewProject {
+                name: "Proj".into(),
+                ..Default::default()
+            })
+            .unwrap()
+            .id;
+        let task = |s: &mut Store, title: &str| {
+            s.create_task(NewTask {
+                project_id: p,
+                title: title.into(),
+                ..Default::default()
+            })
+            .unwrap()
+        };
+        let hit = task(&mut s, "fix my_task");
+        task(&mut s, "fix myXtask");
+        let pct = task(&mut s, "reach 100% done");
+        task(&mut s, "reach 100 done");
+
+        let ids = |s: &Store, q: &str| -> Vec<i64> {
+            s.link_suggestions(q)
+                .unwrap()
+                .into_iter()
+                .map(|l| l.id)
+                .collect()
+        };
+        assert_eq!(ids(&s, "my_task"), [hit.id]);
+        assert_eq!(ids(&s, "100%"), [pct.id]);
+        assert!(ids(&s, "%").contains(&pct.id));
+        assert!(!ids(&s, "%").contains(&hit.id));
+        assert!(ids(&s, "\\").is_empty());
     }
 }
