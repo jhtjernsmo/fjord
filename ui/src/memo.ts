@@ -9,8 +9,12 @@ export function memo<T>(key: string, load: () => Promise<T>, ttl = NETWORK_TTL_M
   const hit = results.get(key)
   if (hit && now - hit.at < ttl) return hit.value as Promise<T>
   const value = load()
-  results.set(key, { at: now, value })
-  // A failed call isn't remembered, so the next visit tries again.
-  value.catch(() => results.delete(key))
+  const entry = { at: now, value }
+  results.set(key, entry)
+  // A failed call isn't remembered, so the next visit tries again. It only removes its own
+  // entry: a newer call may have replaced it, and that result must stay.
+  value.catch(() => {
+    if (results.get(key) === entry) results.delete(key)
+  })
   return value
 }
