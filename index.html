@@ -66,7 +66,7 @@
   },
   {
    "@type": "Question",
-   "name": "How is it different from Trello, Jira or Linear?",
+   "name": "How is it different from online project tools?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Those are online services built for teams. Fjord is a desktop app for one person: your data stays in a file on your computer, it opens instantly, and it's made to be used from the keyboard. There's no sharing or sync between machines."
@@ -123,133 +123,67 @@
  ]
 }
 </script>
-<meta name="theme-color" content="#f6f5f1">
+<meta name="theme-color" content="#e9eff2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111d24" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#f6f5f1; --ink:#1b1c1e; --muted:#62656b; --line:#dedbd2; --code:#ecebe5; --link:#1f5f8b;
-    --sans:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#141517; --ink:#e6e4df; --muted:#9a9ca1; --line:#2c2e32; --code:#1e2023; --link:#7fb5dc; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 var(--sans); }
-  a { color:var(--link); text-underline-offset:2px; }
-  main, header, footer { max-width:700px; margin:0 auto; padding:0 20px; }
-  header { display:flex; align-items:center; gap:18px; padding-top:28px; font-size:15px; }
-  header .name { display:flex; align-items:center; gap:8px; font:500 17px var(--mono); color:var(--ink); text-decoration:none; margin-right:auto; }
-  header .name img { width:22px; height:22px; }
-  h1 { font-size:30px; line-height:1.25; font-weight:600; margin:56px 0 14px; letter-spacing:-.01em; }
-  h2 { font-size:21px; font-weight:600; margin:56px 0 8px; }
-  p { margin:0 0 14px; }
-  .lead { font-size:19px; color:var(--muted); }
-  .muted { color:var(--muted); }
-  .actions { display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; margin:22px 0 0; }
-  .btn { display:inline-block; background:var(--ink); color:var(--bg); padding:9px 16px; border-radius:6px; text-decoration:none; font-weight:600; }
-  figure { margin:36px -20px 0; }
-  figure.wide { margin-left:calc(50% - min(48vw, 560px)); margin-right:calc(50% - min(48vw, 560px)); }
-  figure img, figure video { display:block; width:100%; height:auto; border-radius:8px; border:1px solid var(--line); }
-  figcaption { font-size:14px; color:var(--muted); margin-top:8px; padding:0 20px; }
-  ul { padding-left:20px; margin:0 0 14px; }
-  li { margin:4px 0; }
-  code, kbd, pre { font-family:var(--mono); font-size:14.5px; }
-  code { background:var(--code); padding:1px 5px; border-radius:4px; }
-  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; background:var(--bg); white-space:nowrap; }
-  pre { background:var(--code); padding:14px 16px; border-radius:8px; overflow-x:auto; line-height:1.55; }
-  table { border-collapse:collapse; width:100%; margin:6px 0 14px; font-size:16px; }
-  td { padding:7px 10px 7px 0; border-bottom:1px solid var(--line); vertical-align:top; }
-  td:first-child { width:130px; }
-  .downloads td:first-child { width:110px; font-weight:600; }
-  .downloads tr.mine td { background:var(--code); }
-  .downloads tr.mine td:first-child { padding-left:8px; }
-  dt { font-weight:600; margin-top:16px; }
-  dd { margin:2px 0 0; }
-  footer { padding-top:30px; padding-bottom:48px; margin-top:64px; border-top:1px solid var(--line); font-size:15px; color:var(--muted); }
-  #wk { position:fixed; right:16px; bottom:16px; background:var(--ink); color:var(--bg); font:13px/1.7 var(--mono); padding:10px 14px; border-radius:8px; display:none; }
-  #wk.on { display:block; }
-  @media (max-width:600px) { h1 { font-size:26px; margin-top:40px; } figure, figure.wide { margin-left:-20px; margin-right:-20px; } figure img, figure video { border-radius:0; border-left:0; border-right:0; } }
-</style>
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-<header>
-  <a class="name" href="#"><img src="assets/icon.svg" alt="">fjord</a>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="name" href="./"><img src="assets/icon.svg" alt="" width="26" height="26">fjord</a>
+  <a class="wide" href="#features">Features</a>
+  <a class="wide" href="#keyboard">Keyboard</a>
+  <a class="wide" href="#new">What’s new</a>
   <a href="#download">Download</a>
   <a href="https://github.com/jhtjernsmo/fjord">GitHub</a>
-</header>
+</div></header>
 
-<main>
-  <h1>Fjord is a desktop app for keeping track of projects.</h1>
-  <p class="lead">Kanban boards, notes and files, stored in one SQLite file on your own computer. No account, no server. Free and open source.</p>
-  <div class="actions">
-    <a class="btn" id="cta" href="#download">Download</a>
-    <span class="muted">Linux, Windows and macOS. <span id="version"></span></span>
+<main id="main">
+<div class="wrap hero">
+  <div class="hero-top">
+    <h1>All your projects in one desktop app.</h1>
+    <div>
+      <p>Boards, notes and files in one SQLite file on your own computer. No account, no server. Free and open source.</p>
+      <div class="cta"><a class="btn" id="cta" href="#download">Download</a><span class="muted">Linux, Windows and macOS. <span id="version"></span></span></div>
+    </div>
   </div>
+  <div class="app" id="board" role="group" aria-label="A small Fjord board to try. Select a task, then use h, j, k and l to move around and Shift with H or L to move the task.">
+    <div class="app-side" aria-hidden="true"><div class="logo"><img src="assets/icon.svg" alt="">fjord</div><div>Overview <kbd>␣ h</kbd></div><div>Notes <kbd>␣ N</kbd></div><div>Commands <kbd>ctrl+k</kbd></div><div class="label">Projects</div><div class="on">Bokost</div><div>Fjord</div><div>Reisly</div></div>
+    <div class="app-main">
+      <div class="app-bar"><b>Bokost</b>iOS app for shared expenses</div>
+      <div class="cols" id="cols"></div>
+      <div class="app-hint"><span><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> move around</span><span><kbd>H</kbd><kbd>L</kbd> move the task</span><div class="move"><button type="button" data-move="-1">Move left</button><button type="button" data-move="1">Move right</button></div></div>
+    </div>
+  </div>
+</div>
 
-  <figure class="wide">
-    <img src="assets/board.png" alt="A Fjord board with To do, In progress and Done columns" width="1280" height="800">
-  </figure>
-
-  <h2>Why I made it</h2>
-  <p>I have a handful of side projects going at any time, and I wanted one place for their tasks, notes and files that opens instantly and doesn't live in a browser tab. Most tools I tried were either online-only or did far more than I needed.</p>
+<section><div class="wrap letter"><h2>Why I made it</h2><div><p>I have a handful of side projects going at any time, and I wanted one place for their tasks, notes and files that opens instantly and doesn't live in a browser tab. Most tools I tried were either online-only or did far more than I needed.</p>
   <p>So Fjord is small on purpose. It runs locally, works fine without the mouse, knows about my Git repos, and lets my AI agent help out on the same board. It doesn't try to replace Git, GitHub or my editor; it links to them and uses the tools I already have. If that sounds like what you want too, give it a try.</p>
-  <p class="muted">Jonas</p>
+  <p class="muted">Jonas</p></div></div></section>
 
-  <h2>What it does</h2>
-  <ul>
-    <li>Boards with your own columns, priorities, due dates and drag and drop. Right-click a project to change its icon or colour.</li>
-    <li>Subtasks, so a big task can be broken into steps. The card shows how far along it is.</li>
-    <li>Notes in markdown, inside a project or on their own. Link to anything with <code>[[Project]]</code>, <code>[[#12]]</code> or <code>[[Another note]]</code>, and see what links back. Tables and Mermaid diagrams work too.</li>
-    <li>Files attached to projects or tasks, copied into Fjord so they don't go missing.</li>
-    <li>Search across tasks, notes and file names.</li>
-    <li>Themes: five to pick from, or make your own colours, text size and spacing.</li>
-    <li>Updates itself when a new version is out. Settings shows which version you have.</li>
-    <li>English and Norwegian.</li>
-  </ul>
+<section id="features"><div class="wrap">
+  <div class="two"><div><h2>Notes that know your tasks</h2>
+    <p>Write in markdown and link to a <code>[[Project]]</code>, a task like <code>[[#12]]</code> or <code>[[Another note]]</code>. Each note shows what links back to it. Tables and Mermaid diagrams work too.</p>
+    <p>Keep them in folders, preview one as an A4 page, and save it as a PDF.</p></div><div class="shot"><img src="assets/notes.png" alt="The notes view with a markdown editor and live preview showing links to a project, tasks and another note" width="1440" height="900" loading="lazy"></div></div>
+  </div></section>
 
-  <h2 id="new">New in 0.2.18 to 0.2.32</h2>
-  <ul>
-    <li><strong>Claude Desktop:</strong> install Fjord's MCP server with one click from <code>fjord-mcp.mcpb</code> on the releases page. Fjord is also in the official MCP Registry.</li>
-    <li><strong>Azure Boards, both ways:</strong> every Azure team board with your work items can become a Fjord project with that board's columns, and moving a task can update its work item's state and board column (off until you turn it on).</li>
-    <li><strong>Pending tasks:</strong> mark a task as waiting on the client. It keeps its column, shows how long it has waited, is listed on the Overview and in the standup, and follows the Pending state of its Azure Boards work item both ways.</li>
-    <li>A plainer look: smaller corners, a muted fjord-blue accent and calmer colours, without glow.</li>
-    <li>Make a task a subtask of another, or a subtask a regular task again. AI agents get a <a href="#ai-agents">skill</a> that shows them how to work in Fjord.</li>
-    <li>Pop a task out into its own window, to keep beside the board or full screen on another monitor. The task panel can be resized.</li>
-    <li>Move a task to another project, with its subtasks, files and analysis. It lands in the column with the same name.</li>
-    <li><strong>Azure Boards:</strong> screenshots and attachments come along with imported work items, and the risk field fills its own section. Analyses can fill in acceptance criteria and risk from the work item.</li>
-    <li><strong>Update Azure from Fjord (beta, off by default):</strong> send an analysis's acceptance criteria and risk back to the work item after a preview, and reply in its discussion.</li>
-    <li>The standup shows up right away after start; pull requests and mentions fill in when they arrive.</li>
-    <li><strong>User story analysis:</strong> start an analysis from any task. It becomes a note from your own template, linked to the task and its Azure work item, and you can save it as a PDF.</li>
-    <li>Any note can be previewed as an A4 page and saved as a PDF.</li>
-    <li>Work on subtasks shows up under the parent task in the standup, with how many are done.</li>
-    <li>Search the branches on the Git tab, and see eight at a time until you ask for all of them.</li>
-    <li>Notes in folders and subfolders: drag a note onto a folder, sort by name or date, and lock a note so it always opens read-only.</li>
-    <li>The Git tab shows the five pull requests that need you, with what each one needs: ready to merge, needs review, changes requested or failing checks.</li>
-    <li><strong>Standup (beta):</strong> on the days you have standup, the Overview drafts it for one project: what you finished and worked on, your pull requests, where you were mentioned, and what's in progress today. Copy it with one click.</li>
-    <li><strong>Waiting on you (beta):</strong> pull requests waiting for your review, yours with changes requested, and the ones with failed checks, from GitHub and Azure DevOps.</li>
-    <li>Every Overview section can be turned on or off in Settings.</li>
-    <li><strong><a href="https://github.com/jhtjernsmo/fjord-vscode">Fjord for VS Code</a>:</strong> your board next to your code, the task for the current branch in the status bar, and Azure Boards imports even when the app is closed.</li>
-  </ul>
-  <p class="muted">Everything else is in the <a href="https://github.com/jhtjernsmo/fjord/blob/main/CHANGELOG.md">changelog</a>.</p>
+<section><div class="wrap"><div class="two flip"><div><h2>What’s due, across everything</h2>
+    <p>The Overview lists what is due this week in all your projects, where you were mentioned in Azure DevOps, and how far along each project is.</p>
+    <p>On standup days it can write a draft for you: what you finished, what you are working on and your pull requests. That part is in beta, and every section can be turned off.</p></div><div class="shot"><img src="assets/overview.png" alt="The Fjord Overview with a Due this week list of overdue and upcoming tasks, mentions from Azure DevOps and project cards" width="1400" height="1000" loading="lazy"></div></div>
+  <div class="facts">
+    <div><h3>Boards</h3><p>Your own columns, priorities, due dates and drag and drop.</p></div>
+    <div><h3>Subtasks</h3><p>Break a big task into steps. The card shows how far along it is.</p></div>
+    <div><h3>Files</h3><p>Attach files to projects or tasks. Fjord keeps its own copy, so they don’t go missing.</p></div>
+    <div><h3>Search</h3><p>Looks through tasks, notes and file names.</p></div>
+    <div><h3>Updates</h3><p>Fjord updates itself when a new version is out.</p></div>
+    <div><h3>Languages</h3><p>English and Norwegian.</p></div>
+  </div></div></section>
 
-  <figure class="wide">
-    <img src="assets/overview.png" alt="The Fjord Overview with a Due this week list of overdue and upcoming tasks, mentions from Azure DevOps and project cards" width="1400" height="1000" loading="lazy">
-    <figcaption>The Overview: due this week, mentions from Azure DevOps, and your projects.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="assets/notes.png" alt="The notes view with a markdown editor and live preview showing links to a project, tasks and another note" width="1440" height="900" loading="lazy">
-    <figcaption>Notes with links to a project, two tasks and another note. The dashed one doesn't exist yet; clicking it creates it.</figcaption>
-  </figure>
-
-  <figure>
-    <img src="assets/subtasks.png" alt="A task with four subtasks, two of them checked off, and a progress bar" width="1180" height="835" loading="lazy">
-    <figcaption>Subtasks in the task panel, two of four done.</figcaption>
-  </figure>
-
-  <h2>Keyboard</h2>
-  <p>Everything works with the mouse, but you don't have to touch it. Press <kbd>Space</kbd> and a small menu shows what you can do next.</p>
-  <table>
+<section id="keyboard"><div class="wrap"><div class="two top"><div><h2>Keep your hands on the keyboard</h2>
+    <p>Everything works with the mouse, but you don’t have to touch it. Press <kbd>Space</kbd> and a small menu shows what you can do next.</p>
+    <p>Every binding can be changed in <code>keymap.json</code>.</p></div><div><table style="margin-top:0">
     <tr><td><kbd>Space</kbd></td><td>Leader key, with a menu of what comes next</td></tr>
     <tr><td><kbd>Ctrl</kbd> <kbd>K</kbd></td><td>Command palette and search</td></tr>
     <tr><td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></td><td>Move around the board</td></tr>
@@ -257,60 +191,46 @@
     <tr><td><kbd>/</kbd></td><td>Filter the board</td></tr>
     <tr><td><kbd>Ctrl</kbd> <kbd>B</kbd></td><td>Collapse the sidebar to icons</td></tr>
     <tr><td><kbd>?</kbd></td><td>All shortcuts</td></tr>
-  </table>
-  <p class="muted">Every binding can be changed in <code>keymap.json</code>.</p>
+  </table></div></div>
+  <div class="shot film"><video src="assets/keyboard.mp4" poster="assets/keyboard-poster.jpg" width="1280" height="800" controls muted loop playsinline preload="metadata" aria-label="Fjord used with the keyboard only: jump to a project, move and add tasks, search, open the Git tab and notes"></video></div></div></section>
 
-  <figure class="wide">
-    <video src="assets/keyboard.mp4" poster="assets/keyboard-poster.jpg" width="1280" height="800" autoplay muted loop playsinline preload="metadata" aria-label="Fjord used with the keyboard only: jump to a project, move and add tasks, search, open the Git tab and notes"></video>
-  </figure>
-
-  <h2>Git, GitHub and Azure DevOps</h2>
-  <p>Link a project to a local repository and each task can get its own branch, named the usual way: <code>feat/12-add-login</code>, <code>fix/7-crash-on-start</code>. You pick the type, or Fjord guesses it from the task. A task can also be linked to a branch you already have, and several tasks can share one.</p>
+<section id="git"><div class="wrap"><div class="two top"><div><h2>Git, GitHub and Azure DevOps</h2><p>Link a project to a local repository and each task can get its own branch, named the usual way: <code>feat/12-add-login</code>, <code>fix/7-crash-on-start</code>. You pick the type, or Fjord guesses it from the task. A task can also be linked to a branch you already have, and several tasks can share one.</p>
   <p>Fjord shows open pull requests with their CI status, can open a PR from a task, and moves the task to Done when the PR is merged. This works for repositories on GitHub and on Azure DevOps. If access is refused, it tells you why instead of just showing an error code.</p>
   <p>Sign in to GitHub from the settings with your browser, or let Fjord use <code>gh</code>. For Azure DevOps you can use <code>az login</code> or a token. Tokens are kept in your system's keychain, not in Fjord's files.</p>
-  <p>If you work in Azure Boards, Fjord can also pull in the work items assigned to you, so they show up as tasks in the right project. Each one lands in the column with the same name as its state in Azure, child items become subtasks, and you can read the discussion on the work item without leaving Fjord. Items finished in the last month come along too, and you get a notification when something new arrives.</p>
-  <figure>
-    <img src="assets/git.png" alt="The Git tab with pull requests, branches and recent commits" width="1280" height="800" loading="lazy">
-  </figure>
+  <p>If you work in Azure Boards, Fjord can also pull in the work items assigned to you, so they show up as tasks in the right project. Each one lands in the column with the same name as its state in Azure, child items become subtasks, and you can read the discussion on the work item without leaving Fjord. Items finished in the last month come along too, and you get a notification when something new arrives.</p></div><div class="shot"><img src="assets/git.png" alt="The Git tab with pull requests, branches and recent commits" width="1280" height="800" loading="lazy"></div></div></div></section>
 
-  <h2 id="vscode">In VS Code</h2>
-  <p><a href="https://github.com/jhtjernsmo/fjord-vscode">Fjord for VS Code</a> puts the board next to your code. The task for the branch you're on shows in the status bar, and you can start a task (which checks out its branch), move it, mark it done or open a pull request without leaving the editor.</p>
-  <p>It links a folder to a project for you, finds or downloads the <code>fjord</code> command line tool, starts your commit message with the task number, and turns a selected TODO into a task that points back to the line. It also runs the Azure Boards import, so work items arrive even when the app is closed. Everything goes through the same local database as the app.</p>
-  <figure>
-    <img src="assets/vscode.png" alt="VS Code with the Fjord board in the Explorer and a task shown as a preview" width="1400" height="860" loading="lazy">
-  </figure>
+<section id="vscode"><div class="wrap"><div class="two flip top"><div><h2>Your board in VS Code</h2><p><a href="https://github.com/jhtjernsmo/fjord-vscode">Fjord for VS Code</a> puts the board next to your code. The task for the branch you're on shows in the status bar, and you can start a task (which checks out its branch), move it, mark it done or open a pull request without leaving the editor.</p>
+  <p>It links a folder to a project for you, finds or downloads the <code>fjord</code> command line tool, starts your commit message with the task number, and turns a selected TODO into a task that points back to the line. It also runs the Azure Boards import, so work items arrive even when the app is closed. Everything goes through the same local database as the app.</p></div><div class="shot"><img src="assets/vscode.png" alt="VS Code with the Fjord board in the Explorer and a task shown as a preview" width="1400" height="860" loading="lazy"></div></div></div></section>
 
-  <h2>Make it yours</h2>
-  <p>Pick a theme, let it follow your system's light and dark mode, or make your own. Every change shows up while you adjust it, and themes can be shared as a bit of JSON.</p>
-  <figure>
-    <img src="assets/themes.png" alt="The Appearance settings with five themes to choose from" width="900" height="640" loading="lazy">
-  </figure>
-
-  <h2 id="ai-agents">AI agents</h2>
-  <p>Fjord includes an MCP server, so an agent in Claude Code, Cursor or another MCP client can read your boards and notes, add and move tasks, write notes and open pull requests. It can't delete anything, and every change it makes is marked with who made it.</p>
+<section id="ai-agents"><div class="wrap"><div class="two top"><h2>AI agents on the same board</h2><div><p>Fjord includes an MCP server, so an agent in Claude Code, Cursor or another MCP client can read your boards and notes, add and move tasks, write notes and open pull requests. It can't delete anything, and every change it makes is marked with who made it.</p>
   <p>For example, new work items from Azure Boards can land in Fjord, and an agent can go through them on a schedule, write a short summary and split the bigger ones into subtasks.</p>
 <pre>$ claude mcp add fjord -- fjord mcp</pre>
   <p>There's also an <a href="https://github.com/jhtjernsmo/fjord/tree/main/skills/fjord">Agent Skill</a> that teaches the agent how to work in Fjord: look at the board before changing it, keep what you wrote, plan work into tasks, and take a task from branch to pull request. Claude Code and Cursor both read it from <code>~/.claude/skills</code>. Run this, or copy the folder there by hand:</p>
 <pre>$ fjord skill install</pre>
-  <p>There's also a plain command line tool, <code>fjord</code>, if you'd rather script it yourself.</p>
+  <p>There's also a plain command line tool, <code>fjord</code>, if you'd rather script it yourself.</p></div></div></div></section>
 
-  <h2 id="download">Download</h2>
-  <table class="downloads">
-    <tr data-os="windows"><td>Windows</td><td><a data-asset="x64-setup.exe" href="https://github.com/jhtjernsmo/fjord/releases/latest">Installer (.exe)</a> or <a data-asset="x64_en-US.msi" href="https://github.com/jhtjernsmo/fjord/releases/latest">.msi</a></td></tr>
-    <tr data-os="mac"><td>macOS</td><td><a data-asset="aarch64.dmg" href="https://github.com/jhtjernsmo/fjord/releases/latest">Apple Silicon</a> or <a data-asset="x64.dmg" href="https://github.com/jhtjernsmo/fjord/releases/latest">Intel</a></td></tr>
-    <tr data-os="linux"><td>Linux</td><td><a data-asset=".AppImage" href="https://github.com/jhtjernsmo/fjord/releases/latest">AppImage</a>, <a data-asset=".deb" href="https://github.com/jhtjernsmo/fjord/releases/latest">.deb</a> or <a data-asset=".rpm" href="https://github.com/jhtjernsmo/fjord/releases/latest">.rpm</a></td></tr>
-  </table>
-  <p>On a Mac you can also use Homebrew: <code>brew install --cask jhtjernsmo/fjord/fjord</code>. The command line tool is <code>brew install jhtjernsmo/fjord/fjord-cli</code>.</p>
+<section id="themes"><div class="wrap"><div class="two"><div><h2>Make it yours</h2><p>Pick a theme, let it follow your system's light and dark mode, or make your own. Every change shows up while you adjust it, and themes can be shared as a bit of JSON.</p></div><div class="shot"><img src="assets/themes.png" alt="The Appearance settings with five themes to choose from" width="900" height="640" loading="lazy"></div></div></div></section>
+
+<section id="new"><div class="wrap"><h2>New in 0.2.18 to 0.2.32</h2>
+  <ul class="news"><li><strong>Claude Desktop:</strong> install Fjord's MCP server with one click from <code>fjord-mcp.mcpb</code> on the releases page. Fjord is also in the official MCP Registry.</li><li><strong>Azure Boards, both ways:</strong> every Azure team board with your work items can become a Fjord project with that board's columns, and moving a task can update its work item's state and board column (off until you turn it on).</li><li><strong>Pending tasks:</strong> mark a task as waiting on the client. It keeps its column, shows how long it has waited, is listed on the Overview and in the standup, and follows the Pending state of its Azure Boards work item both ways.</li><li>A plainer look: smaller corners, a muted fjord-blue accent and calmer colours, without glow.</li><li>Make a task a subtask of another, or a subtask a regular task again. AI agents get a <a href="#ai-agents">skill</a> that shows them how to work in Fjord.</li><li>Pop a task out into its own window, to keep beside the board or full screen on another monitor. The task panel can be resized.</li></ul>
+  <details><summary>Show 14 more changes</summary><ul class="news"><li>Move a task to another project, with its subtasks, files and analysis. It lands in the column with the same name.</li><li><strong>Azure Boards:</strong> screenshots and attachments come along with imported work items, and the risk field fills its own section. Analyses can fill in acceptance criteria and risk from the work item.</li><li><strong>Update Azure from Fjord (beta, off by default):</strong> send an analysis's acceptance criteria and risk back to the work item after a preview, and reply in its discussion.</li><li>The standup shows up right away after start; pull requests and mentions fill in when they arrive.</li><li><strong>User story analysis:</strong> start an analysis from any task. It becomes a note from your own template, linked to the task and its Azure work item, and you can save it as a PDF.</li><li>Any note can be previewed as an A4 page and saved as a PDF.</li><li>Work on subtasks shows up under the parent task in the standup, with how many are done.</li><li>Search the branches on the Git tab, and see eight at a time until you ask for all of them.</li><li>Notes in folders and subfolders: drag a note onto a folder, sort by name or date, and lock a note so it always opens read-only.</li><li>The Git tab shows the five pull requests that need you, with what each one needs: ready to merge, needs review, changes requested or failing checks.</li><li><strong>Standup (beta):</strong> on the days you have standup, the Overview drafts it for one project: what you finished and worked on, your pull requests, where you were mentioned, and what's in progress today. Copy it with one click.</li><li><strong>Waiting on you (beta):</strong> pull requests waiting for your review, yours with changes requested, and the ones with failed checks, from GitHub and Azure DevOps.</li><li>Every Overview section can be turned on or off in Settings.</li><li><strong><a href="https://github.com/jhtjernsmo/fjord-vscode">Fjord for VS Code</a>:</strong> your board next to your code, the task for the current branch in the status bar, and Azure Boards imports even when the app is closed.</li></ul></details>
+  <p class="muted">Everything else is in the <a href="https://github.com/jhtjernsmo/fjord/blob/main/CHANGELOG.md">changelog</a>.</p></div></section>
+
+<section id="download"><div class="wrap"><h2>Download</h2>
+  <div class="dl">
+    <div data-os="linux"><h3>Linux</h3><a data-asset=".AppImage" href="https://github.com/jhtjernsmo/fjord/releases/latest">AppImage</a><a data-asset=".deb" href="https://github.com/jhtjernsmo/fjord/releases/latest">Debian and Ubuntu (.deb)</a><a data-asset=".rpm" href="https://github.com/jhtjernsmo/fjord/releases/latest">Fedora and openSUSE (.rpm)</a></div>
+    <div data-os="windows"><h3>Windows</h3><a data-asset="x64-setup.exe" href="https://github.com/jhtjernsmo/fjord/releases/latest">Installer (.exe)</a><a data-asset="x64_en-US.msi" href="https://github.com/jhtjernsmo/fjord/releases/latest">Installer package (.msi)</a></div>
+    <div data-os="mac"><h3>macOS</h3><a data-asset="aarch64.dmg" href="https://github.com/jhtjernsmo/fjord/releases/latest">Apple Silicon</a><a data-asset="x64.dmg" href="https://github.com/jhtjernsmo/fjord/releases/latest">Intel</a></div>
+  </div><div class="notes"><p>On a Mac you can also use Homebrew: <code>brew install --cask jhtjernsmo/fjord/fjord</code>. The command line tool is <code>brew install jhtjernsmo/fjord/fjord-cli</code>.</p>
   <p>The <code>fjord</code> command line tool, which AI agents use too, is a separate download for every system on the <a href="https://github.com/jhtjernsmo/fjord/releases/latest">latest release</a> (<code>fjord-cli-…</code>). Put it somewhere on your PATH.</p>
-  <p class="muted">The macOS app is signed and notarized by Apple, so it opens like any other app. The Windows builds aren't code-signed yet: if SmartScreen warns you, click "More info" and then "Run anyway". Older versions are on the <a href="https://github.com/jhtjernsmo/fjord/releases">releases page</a>. See the <a href="#code-signing">code signing policy</a>.</p>
+  <p class="muted">The macOS app is signed and notarized by Apple, so it opens like any other app. The Windows builds aren't code-signed yet: if SmartScreen warns you, click "More info" and then "Run anyway". Older versions are on the <a href="https://github.com/jhtjernsmo/fjord/releases">releases page</a>. See the <a href="#code-signing">code signing policy</a>.</p></div></div></section>
 
-  <h2 id="faq">Questions</h2>
-  <dl>
+<section id="faq"><div class="wrap faq"><h2>Questions</h2><dl>
     <dt>Is Fjord free?</dt>
     <dd>Yes. It's free and open source under MIT or Apache-2.0, with no paid tier and no account.</dd>
     <dt>Does it work offline?</dt>
     <dd>Yes. Boards, notes and files are on your own disk, so everything works without a connection. Only the GitHub and Azure DevOps features need the internet.</dd>
-    <dt>How is it different from Trello, Jira or Linear?</dt>
+    <dt>How is it different from online project tools?</dt>
     <dd>Those are online services built for teams. Fjord is a desktop app for one person: your data stays in a file on your computer, it opens instantly, and it's made to be used from the keyboard. There's no sharing or sync between machines.</dd>
     <dt>Is it trying to replace my other tools?</dt>
     <dd>No. Git stays Git, and your code stays in your editor. Fjord links tasks to branches and pull requests, and uses <code>git</code>, <code>gh</code> and <code>az</code> if you have them. Your data is a plain SQLite file, and the <code>fjord</code> command line tool prints JSON with <code>--json</code>, so you can script it or pipe it into other tools. The MCP server lets AI agents use it the same way.</dd>
@@ -324,41 +244,33 @@
     <dd>Rust, Tauri, SQLite and React. Licensed MIT or Apache-2.0.</dd>
     <dt>Found a bug?</dt>
     <dd>Please <a href="https://github.com/jhtjernsmo/fjord/issues">open an issue</a>.</dd>
-  </dl>
+  </dl></div></section>
 
-  <h2 id="privacy">Privacy</h2>
-  <p>Fjord has no accounts, no telemetry and no analytics, and I don't collect any data about you. Everything you write stays in the data folder on your own machine.</p>
+<section><div class="wrap small"><div id="privacy"><h2>Privacy</h2><p>Fjord has no accounts, no telemetry and no analytics, and I don't collect any data about you. Everything you write stays in the data folder on your own machine.</p>
   <p>The app only connects to other systems in these cases:</p>
   <ul>
     <li>Checking for updates: it asks GitHub Releases whether there's a newer version. This is on by default and can be turned off in Settings &rarr; Updates.</li>
     <li>Git, GitHub and Azure DevOps: only for repositories and organizations you link yourself, using the token you give it. Tokens are kept in your operating system's credential store.</li>
     <li>Links open in your browser when you click them. "Report a bug" opens a new GitHub issue with the app version and operating system filled in, and nothing is sent until you submit it.</li>
   </ul>
-  <p>The command line tool and the MCP server for AI agents run locally. They only talk to GitHub or Azure DevOps when you or your agent run a command that needs it, such as syncing pull requests.</p>
-
-  <h2 id="code-signing">Code signing policy</h2>
-  <p>Every release is built by GitHub Actions from the tagged commit in the <a href="https://github.com/jhtjernsmo/fjord">public repository</a>, and approved by hand before it's published. The macOS app is signed with an Apple Developer ID and notarized by Apple. The Windows builds aren't code-signed yet; the updater still checks a signature on every update before installing it.</p>
+  <p>The command line tool and the MCP server for AI agents run locally. They only talk to GitHub or Azure DevOps when you or your agent run a command that needs it, such as syncing pull requests.</p></div><div id="code-signing"><h2>Code signing policy</h2><p>Every release is built by GitHub Actions from the tagged commit in the <a href="https://github.com/jhtjernsmo/fjord">public repository</a>, and approved by hand before it's published. The macOS app is signed with an Apple Developer ID and notarized by Apple. The Windows builds aren't code-signed yet; the updater still checks a signature on every update before installing it.</p>
   <dl>
     <dt>Committers and reviewers</dt>
     <dd><a href="https://github.com/jhtjernsmo">Jonas Hollund Tjernsmo</a></dd>
     <dt>Approvers</dt>
     <dd><a href="https://github.com/jhtjernsmo">Jonas Hollund Tjernsmo</a></dd>
   </dl>
-  <p>Changes reach the main branch only through pull requests that pass the required checks. See the <a href="#privacy">privacy policy</a> above for what the app sends over the network.</p>
+  <p>Changes reach the main branch only through pull requests that pass the required checks. See the <a href="#privacy">privacy policy</a> above for what the app sends over the network.</p></div></div></section>
 </main>
 
-<footer>
-  Made by <a href="https://github.com/jhtjernsmo">Jonas Hollund Tjernsmo</a> in Oslo. Source on <a href="https://github.com/jhtjernsmo/fjord">GitHub</a>.
-  <p><a href="https://www.bestpractices.dev/projects/15314"><img src="https://www.bestpractices.dev/projects/15314/badge" alt="OpenSSF Best Practices: passing" height="20"></a></p>
-</footer>
-
+<footer><div class="wrap"><span>Made by <a href="https://github.com/jhtjernsmo">Jonas Hollund Tjernsmo</a> in Oslo. Source on <a href="https://github.com/jhtjernsmo/fjord">GitHub</a>.</span><a href="https://www.bestpractices.dev/projects/15314"><img src="https://www.bestpractices.dev/projects/15314/badge" alt="OpenSSF Best Practices: passing" height="20"></a></div></footer>
 <div id="wk" aria-hidden="true">d download · g github · q questions · t top</div>
-
+<script src="board.js"></script>
 <script>
   const ua = navigator.userAgent
-  const os = /Windows/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'mac' : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? 'linux' : null
+  const os = /Windows/i.test(ua) ? 'windows' : /Macintosh/i.test(ua) && navigator.maxTouchPoints < 2 ? 'mac' : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? 'linux' : null
   if (os) {
-    document.querySelector(`tr[data-os="${os}"]`)?.classList.add('mine')
+    document.querySelector(`[data-os="${os}"]`)?.classList.add('mine')
     document.getElementById('cta').textContent = `Download for ${{ windows: 'Windows', mac: 'macOS', linux: 'Linux' }[os]}`
   }
 
@@ -378,13 +290,13 @@
   const wk = document.getElementById('wk')
   let open = false
   addEventListener('keydown', (e) => {
-    if (e.target.closest('input, textarea, a, button')) return
+    if (e.target.closest('input, textarea, a, button, video, summary')) return
     if (e.key === ' ' && !open) { e.preventDefault(); wk.classList.add('on'); open = true; return }
     if (!open) return
     e.preventDefault(); wk.classList.remove('on'); open = false
-    const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-    ;({ d: () => go('download'), q: () => document.querySelector('dl')?.scrollIntoView({ behavior: 'smooth' }),
-       t: () => scrollTo({ top: 0, behavior: 'smooth' }), g: () => (location.href = 'https://github.com/jhtjernsmo/fjord') })[e.key]?.()
+    const go = (id) => document.getElementById(id)?.scrollIntoView()
+    ;({ d: () => go('download'), q: () => go('faq'),
+       t: () => scrollTo({ top: 0 }), g: () => (location.href = 'https://github.com/jhtjernsmo/fjord') })[e.key]?.()
   })
 </script>
 </body>
