@@ -89,6 +89,9 @@ impl Store {
                         "subtasks can't have subtasks of their own".into(),
                     ));
                 }
+                if parent.archived_at.is_some() {
+                    return Err(Error::Invalid("an archived task can't get subtasks".into()));
+                }
                 self.conn.query_row(
                     "SELECT coalesce(max(child_order), 0) + 1 FROM tasks WHERE parent_id = ?1",
                     [parent_id],
@@ -905,5 +908,34 @@ mod tests {
         assert!(actions.contains(&"task.nest") && actions.contains(&"task.unnest"));
         let nest = log.iter().find(|a| a.action == "task.nest").unwrap();
         assert_eq!(nest.detail.as_deref(), Some("Story"));
+    }
+
+    #[test]
+    fn creating_a_subtask_under_an_archived_parent_is_refused() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut s = Store::open(dir.path(), "tester").unwrap();
+        let p = s
+            .create_project(NewProject {
+                name: "P".into(),
+                ..Default::default()
+            })
+            .unwrap()
+            .id;
+        let parent = task(&mut s, p, "Parent");
+        s.set_task_archived(parent.id, true).unwrap();
+
+        let err = s
+            .create_task(NewTask {
+                project_id: p,
+                title: "Child".into(),
+                parent_id: Some(parent.id),
+                ..Default::default()
+            })
+            .unwrap_err();
+
+        assert!(
+            err.to_string()
+                .contains("an archived task can't get subtasks")
+        );
     }
 }
