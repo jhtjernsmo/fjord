@@ -157,11 +157,15 @@ impl Store {
     /// Looks a project up by numeric id or slug (handy for CLI and agents).
     pub fn find_project(&self, id_or_slug: &str) -> Result<Project> {
         if let Ok(id) = id_or_slug.parse::<i64>() {
-            return self.get_project(id);
+            // A purely numeric slug (e.g. "2026") must stay reachable when no project has that id.
+            match self.get_project(id) {
+                Err(Error::NotFound(_)) => {}
+                found => return found,
+            }
         }
         self.conn
             .query_row(
-                &format!("SELECT {PROJECT_COLS} FROM projects WHERE slug = ?1"),
+                &format!("SELECT {PROJECT_COLS} FROM projects WHERE slug = ?1 COLLATE NOCASE"),
                 [id_or_slug],
                 project_from_row,
             )
@@ -357,6 +361,34 @@ mod tests {
         assert_eq!(s.find_project("bokost").unwrap().id, p.id);
         assert_eq!(s.find_project(&p.id.to_string()).unwrap().id, p.id);
         assert!(matches!(s.find_project("nope"), Err(Error::NotFound(_))));
+    }
+
+    #[test]
+    fn find_project_slug_is_case_insensitive() {
+        let (mut s, _dir) = store();
+        let p = s
+            .create_project(NewProject {
+                name: "Bokost".into(),
+                ..Default::default()
+            })
+            .unwrap();
+        assert_eq!(s.find_project("Bokost").unwrap().id, p.id);
+        assert_eq!(s.find_project("BOKOST").unwrap().id, p.id);
+    }
+
+    #[test]
+    fn find_project_falls_back_to_numeric_slug() {
+        let (mut s, _dir) = store();
+        let p = s
+            .create_project(NewProject {
+                name: "2026".into(),
+                ..Default::default()
+            })
+            .unwrap();
+        assert_eq!(p.slug, "2026");
+        assert_ne!(p.id, 2026);
+        assert_eq!(s.find_project("2026").unwrap().id, p.id);
+        assert!(matches!(s.find_project("9999"), Err(Error::NotFound(_))));
     }
 
     #[test]
