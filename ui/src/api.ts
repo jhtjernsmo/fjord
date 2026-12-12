@@ -550,10 +550,21 @@ export function errorMessage(err: unknown): string {
 }
 
 export function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`
+  if (bytes < BYTES_PER_UNIT) return `${bytes} B`
+  let value = bytes
+  for (let i = 0; i < SIZE_UNITS.length; i++) {
+    value /= BYTES_PER_UNIT
+    const rounded = value.toFixed(1)
+    // Rounding up to 1024.0 means the next unit is the right one to show.
+    if (Number(rounded) < BYTES_PER_UNIT || i === SIZE_UNITS.length - 1) {
+      return `${rounded} ${SIZE_UNITS[i]}`
+    }
+  }
+  return `${bytes} B`
 }
+
+const BYTES_PER_UNIT = 1024
+const SIZE_UNITS = ['KB', 'MB', 'GB'] as const
 
 export function relativeTime(iso: string, t: Translate, locale: Locale): string {
   const seconds = (Date.now() - new Date(iso).getTime()) / 1000

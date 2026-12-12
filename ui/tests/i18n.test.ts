@@ -46,6 +46,18 @@ describe('helpers', () => {
     expect(formatBytes(5 * 1024 * 1024)).toBe('5.0 MB')
   })
 
+  it('formats gigabyte sizes', () => {
+    expect(formatBytes(3 * 1024 ** 3)).toBe('3.0 GB')
+    expect(formatBytes(1024 ** 4)).toBe('1024.0 GB')
+  })
+
+  it('moves to the next unit when rounding reaches 1024', () => {
+    expect(formatBytes(1023)).toBe('1023 B')
+    expect(formatBytes(1024 * 1024 - 1)).toBe('1.0 MB')
+    expect(formatBytes(1024 ** 3 - 1)).toBe('1.0 GB')
+    expect(formatBytes(1024 * 1024 - 100)).toBe('1023.9 KB')
+  })
+
   it('flags overdue tasks only when not done', () => {
     const statuses: Status[] = [
       { id: 1, project_id: 1, name: 'To do', color: '', position: 0, is_done: false },
