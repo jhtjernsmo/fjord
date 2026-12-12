@@ -3,10 +3,11 @@
 
 const LETTERS: Record<string, string> = { æ: 'ae', ø: 'o', å: 'a', ß: 'ss' }
 const MAX_LENGTH = 100
+const FALLBACK_NAME = 'new-repo'
 
 /** A repository name GitHub accepts, made from a project name. */
 export function suggestRepoName(projectName: string): string {
-  return projectName
+  const name = projectName
     .toLowerCase()
     .replace(/[æøåß]/g, (c) => LETTERS[c])
     .normalize('NFD')
@@ -15,6 +16,8 @@ export function suggestRepoName(projectName: string): string {
     .replace(/-{2,}/g, '-')
     .replace(/^[-.]+|[-.]+$/g, '')
     .slice(0, MAX_LENGTH)
+    .replace(/[-.]+$/, '')
+  return name || FALLBACK_NAME
 }
 
 /** Same rule as the backend: letters, digits, `.`, `-` and `_`. */
