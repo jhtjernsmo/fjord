@@ -240,9 +240,14 @@ pub fn validate_branch_name(name: &str) -> Result<()> {
         || name.starts_with('-')
         || name.starts_with('/')
         || name.ends_with('/')
-        || name.ends_with(".lock")
+        || name.ends_with('.')
+        || name == "@"
+        || name.contains("@{")
         || name.contains("..")
         || name.contains("//")
+        || name
+            .split('/')
+            .any(|part| part.starts_with('.') || part.ends_with(".lock"))
         || name
             .chars()
             .any(|c| c.is_whitespace() || c.is_control() || "~^:?*[\\".contains(c));
@@ -393,7 +398,22 @@ mod tests {
         for ok in ["main", "fjord/12-fix", "feat/a.b"] {
             assert!(validate_branch_name(ok).is_ok(), "{ok}");
         }
-        for bad in ["", "-rf", "a..b", "has space", "x.lock", "a~1", "/x", "x/"] {
+        for bad in [
+            "",
+            "-rf",
+            "a..b",
+            "has space",
+            "x.lock",
+            "a~1",
+            "/x",
+            "x/",
+            "feat/x.",
+            "feat/.hidden",
+            ".hidden",
+            "a@{b",
+            "@",
+            "feat/x.lock/y",
+        ] {
             assert!(validate_branch_name(bad).is_err(), "{bad}");
         }
     }
