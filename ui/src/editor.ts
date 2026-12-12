@@ -59,8 +59,17 @@ export function editorCommand(choice: EditorChoice = loadEditor()): string {
   return (EDITOR_PRESETS.find((p) => p.id === choice.id) ?? EDITOR_PRESETS[0]).command
 }
 
+/** The program in a custom command (quoted or not), reduced to its base name without `.exe`. */
+export function programName(command: string): string {
+  const trimmed = command.trim()
+  const quoted = /^(["'])(.*?)\1/.exec(trimmed)
+  const program = quoted ? quoted[2] : trimmed.split(/\s+/)[0]
+  const base = program.split(/[\\/]/).pop() ?? ''
+  return base.replace(/\.exe$/i, '')
+}
+
 export function editorLabel(choice: EditorChoice = loadEditor()): string {
-  if (choice.id === 'custom') return choice.custom.trim().split(/\s+/)[0] || 'editor'
+  if (choice.id === 'custom') return programName(choice.custom) || 'editor'
   return (EDITOR_PRESETS.find((p) => p.id === choice.id) ?? EDITOR_PRESETS[0]).label
 }
 
