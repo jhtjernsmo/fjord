@@ -171,6 +171,9 @@ export function contrastWarnings(c: ThemeColors): { pair: string; ratio: number 
 // ---------- import / export ----------
 
 const HEX = /^#[0-9a-f]{6}$/i
+const DEFAULT_RADIUS = 6
+
+const finiteOr = (n: number, fallback: number): number => (Number.isFinite(n) ? n : fallback)
 
 /** Validates a theme from a file; returns null if it isn't one. */
 export function parseTheme(json: string): Omit<ThemeDef, 'id' | 'builtin'> | null {
@@ -190,7 +193,7 @@ export function parseTheme(json: string): Omit<ThemeDef, 'id' | 'builtin'> | nul
       dark: !!t.dark,
       colors,
       fontScale: clamp(Number(t.fontScale) || 1, 0.85, 1.25),
-      radius: clamp(Number(t.radius ?? 6), 0, 18),
+      radius: clamp(finiteOr(Number(t.radius ?? DEFAULT_RADIUS), DEFAULT_RADIUS), 0, 18),
       density: t.density === 'compact' || t.density === 'comfortable' ? t.density : 'cozy',
     }
   } catch {
